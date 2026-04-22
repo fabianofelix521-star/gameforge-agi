@@ -1,0 +1,32 @@
+{
+  "gameforge_agi": {
+    "version": "1.0.0",
+    "name": "Game Forge AGI",
+    "description": "O sistema de enxame de agentes mais poderoso para criação de jogos 3D",
+    "author": "Game Forge AGI Community",
+    "license": "MIT",
+    "agents": {
+      "total": 24,
+      "clusters": 10,
+      "version": "1.0.0"
+    },
+    "supported_engines": [
+      "unreal-engine-5",
+      "unity-hdrp",
+      "unity-urp",
+      "godot-4",
+      "roblox-studio",
+      "custom"
+    ],
+    "supported_runtimes": [
+      "vscode-copilot",
+      "cursor-ai",
+      "continue-dev",
+      "antigravity",
+      "openclaw",
+      "hermes-agent",
+      "any-llm"
+    ],
+    "languages": ["python", "cpp", "csharp", "lua", "gdscript", "hlsl", "glsl"]
+  }
+}

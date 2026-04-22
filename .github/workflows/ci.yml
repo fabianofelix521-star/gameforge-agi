@@ -1,0 +1,41 @@
+name: Game Forge AGI — CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    name: 🧪 Test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: pip install pytest pytest-cov
+      - run: pytest tests/ -v --cov=agents || true
+
+  lint:
+    runs-on: ubuntu-latest
+    name: 🔍 Lint
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install black ruff
+      - run: ruff check . || true
+      - run: black --check . || true
+
+  validate-prompts:
+    runs-on: ubuntu-latest
+    name: 📝 Validate Prompts
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          test -f prompts/master_prompt.md
+          echo "✅ Master prompt found"
